@@ -1,4 +1,4 @@
-FROM gradle:9.8.1-jdk21@sha256:5ec5f726f14851a11a1bac6e6a5720e41062c33357053e7717eb0d189a6f1db9 AS builder
+FROM gradle:9.9.3-jdk21@sha256:6ff88c00498d0330eb2b2c23087cbcff90b12a2c5ac07c80ad55c1fe4de0d36a AS builder
 
 COPY ./ /project
 RUN cd /project && gradle :keycloak-extensions:assemble
