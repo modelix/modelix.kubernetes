@@ -6,7 +6,7 @@ jobs:
   lint-commits:
     # release-please derives the next version and the changelog from the commit messages.
     name: Lint PR commits
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
