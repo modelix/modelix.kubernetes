@@ -45,6 +45,14 @@ jobs:
       - name: Gradle assemble
         run: ./gradlew assemble
 
+      # Docker only treats localhost as an insecure registry, but the kind registry is reached via my-registry:5001.
+      - name: Allow plain HTTP for the local registry
+        run: |
+          daemon_json=/etc/docker/daemon.json
+          config=$(sudo cat "$daemon_json" 2>/dev/null || echo '{}')
+          echo "$config" | jq '."insecure-registries" += ["my-registry:5001"]' | sudo tee "$daemon_json"
+          sudo systemctl restart docker
+
       - name: Kubernetes KinD Cluster
         id: kind
         uses: helm/kind-action@ef37e7f390d99f746eb8b610417061a60e82a6cc # v1
