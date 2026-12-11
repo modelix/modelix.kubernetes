@@ -1,7 +1,7 @@
 # Build context is the repository root (see proxy/Dockerfile.dockerignore).
 # The build stages produce static files only, so they run on the build platform instead of being emulated.
 
-FROM --platform=$BUILDPLATFORM node:24.22.0-alpine@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f AS openapi
+FROM --platform=$BUILDPLATFORM node:24.24.0-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS openapi
 WORKDIR /project/openapi/redocly
 COPY openapi/redocly/package.json openapi/redocly/package-lock.json ./
 RUN npm ci
@@ -9,7 +9,7 @@ COPY openapi/specifications/ /project/openapi/specifications/
 COPY openapi/redocly/ ./
 RUN npm run bundle
 
-FROM --platform=$BUILDPLATFORM node:24.22.0-alpine@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f AS dashboard
+FROM --platform=$BUILDPLATFORM node:24.24.0-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS dashboard
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 RUN corepack enable
 WORKDIR /project/dashboard
