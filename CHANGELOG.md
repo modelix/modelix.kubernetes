@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/modelix/modelix.kubernetes/compare/1.7.0...2.0.0) (2026-12-13)
+
+
+### ⚠ BREAKING CHANGES
+
+* MPS 2024.1 and older are not supported anymore. Workspaces that have such an MPS version configured need to be changed to 2025.1.
+
+### Features
+
+* drop support for MPS 2024.1 ([eaa0f22](https://github.com/modelix/modelix.kubernetes/commit/eaa0f220ad38d8dcfd2996916c7e5db4ec72ce8b))
+
 ## [1.7.0](https://github.com/modelix/modelix.kubernetes/compare/1.6.0...1.7.0) (2026-10-16)
 
 
