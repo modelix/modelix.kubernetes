@@ -16,7 +16,7 @@ import javax.inject.Inject;
  * modelixWorkspace {
  *     serverUrl = "https://modelix.example.com/"
  *     workspaceId = "6f1d..."
- *     mpsVersion = "2024.1"
+ *     mpsVersion = "2025.1"
  *     accessToken = providers.environmentVariable("MODELIX_ACCESS_TOKEN")
  *
  *     dependsOn("build")
@@ -50,7 +50,7 @@ public abstract class ModelixWorkspaceExtension {
     public abstract Property<String> getWorkspaceId();
 
     /**
-     * Major MPS version (e.g. 2024.1) the project was built with. The workspace instance is started with the same version.
+     * Major MPS version (e.g. 2025.1) the project was built with. The workspace instance is started with the same version.
      * If not specified, the MPS version configured in the workspace is used.
      */
     public abstract Property<String> getMpsVersion();

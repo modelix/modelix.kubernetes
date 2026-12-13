@@ -53,7 +53,7 @@ The **Artifacts** section of a workspace only appears in the `EXTERNAL` mode.
 It lists the uploaded builds and has the **Upload Token** button.
 
 The workspace can also be created through the REST API: `POST /modelix/workspaces/workspaces/` with
-`{"id": "", "name": "my-workspace", "mpsVersion": "2024.1", "buildMode": "EXTERNAL"}`.
+`{"id": "", "name": "my-workspace", "mpsVersion": "2025.1", "buildMode": "EXTERNAL"}`.
 The response contains the generated ID.
 
 ## Configuring the Gradle plugin
@@ -83,7 +83,7 @@ plugins {
 modelixWorkspace {
     serverUrl = "https://modelix.example.com/"
     workspaceId = "6f1d2c3e-..."
-    mpsVersion = "2024.1"
+    mpsVersion = "2025.1"
 
     // Whatever task generates and compiles your MPS project. Runs before the artifact is packaged.
     dependsOn("build")
@@ -108,7 +108,7 @@ For finer control over what goes into a project, use
 |----------------------------------------------|------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|
 | `serverUrl`                                  | (required)                                                                                                       | Base URL of the Modelix installation                                                          |
 | `workspaceId`                                | (required)                                                                                                       | ID of the workspace to upload to                                                              |
-| `mpsVersion`                                 | MPS version of the workspace                                                                                     | Major version the project was built with, e.g. `2024.1`. Instances start with this version.  |
+| `mpsVersion`                                 | MPS version of the workspace                                                                                     | Major version the project was built with, e.g. `2025.1`. Instances start with this version.  |
 | `accessToken`                                | env `MODELIX_ACCESS_TOKEN`                                                                                       | Upload token or another token with the upload permission                                      |
 | `oauth { clientId; clientSecret; tokenUrl }` | secret from env `MODELIX_OAUTH_CLIENT_SECRET`, token URL `<serverUrl>/realms/modelix/protocol/openid-connect/token` | Requests a token with OAuth client credentials instead of `accessToken`                       |
 | `gitCommit`, `gitBranch`                     | detected from CI variables or `git`                                                                              | Used to choose the artifact for git drafts                                                    |
@@ -191,13 +191,13 @@ An artifact is a ZIP file. The plugin creates it, but any build tool can produce
 
 | Entry                   | Content                                                                                                           | Where it goes in the instance                     |
 |-------------------------|-------------------------------------------------------------------------------------------------------------------|---------------------------------------------------|
-| `modelix-artifact.json` | Optional manifest: `{"formatVersion": 1, "mpsVersion": "2024.1", "gitCommit": "...", "gitBranch": "...", "label": "..."}` | Read by the workspace-manager                     |
+| `modelix-artifact.json` | Optional manifest: `{"formatVersion": 1, "mpsVersion": "2025.1", "gitCommit": "...", "gitBranch": "...", "label": "..."}` | Read by the workspace-manager                     |
 | `mps-projects/<name>/`  | MPS projects, at least one                                                                                        | `/mps-projects/<name>`, opened when MPS starts    |
 | `mps-languages/`        | Additional modules                                                                                                | `/mps-languages`, a global library                |
 | `mps-plugins/`          | IDEA/MPS plugins, folders or ZIP files                                                                            | Installed into `/mps/plugins` before MPS starts   |
 
 The workspace-manager rejects any other top-level entry, as well as absolute paths and `..`.
-`mpsVersion` must be a major version such as `2024.1`.
+`mpsVersion` must be a major version such as `2025.1`.
 
 Two Helm values control the server side:
 
@@ -208,7 +208,7 @@ Two Helm values control the server side:
 
 ## Example project and local testing
 
-[workspace-gradle-plugin/example](../workspace-gradle-plugin/example) is a complete, small MPS 2024.1 project
+[workspace-gradle-plugin/example](../workspace-gradle-plugin/example) is a complete, small MPS 2025.1 project
 built like a CI build would build it:
 
 1. `org.modelix.mps.build-tools` downloads MPS, then generates and compiles the modules in place
@@ -235,7 +235,7 @@ Then launch an instance of the workspace: MPS opens the project `git-import-test
 | Upload fails with 403                            | The token lacks `build-result/write` for this workspace. Upload tokens are bound to the workspace they were created for.         |
 | Upload fails with 404                            | The workspace ID is wrong.                                                                                                      |
 | Upload fails with 413                            | The ZIP exceeds `workspaces.artifacts.maxUploadSize`. Exclude build caches, or raise the limit.                                  |
-| `Invalid MPS version`                            | `mpsVersion` must be a major version (`2024.1`), not a full one (`2024.1.4`).                                                   |
+| `Invalid MPS version`                            | `mpsVersion` must be a major version (`2025.1`), not a full one (`2025.1.4`).                                                   |
 | Upload fails with `PKIX path building failed`    | Java doesn't trust the server's certificate. Use a trusted certificate, or for a local cluster `http://localhost/`.              |
 | Instance stays in `WAITING_FOR_BUILD`            | No artifact was uploaded yet. Instances start as soon as one is.                                                                |
 | MPS starts, but a language doesn't load          | The artifact contains sources only. Generate and compile the modules before packaging.                                          |

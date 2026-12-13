@@ -226,7 +226,7 @@ class WorkspaceArtifactStore(
             }
             val mpsVersion = manifest.mpsVersion
             if (!mpsVersion.isNullOrBlank() && !MPS_VERSION_PATTERN.matches(mpsVersion)) {
-                throw InvalidArtifactException("Invalid major MPS version '$mpsVersion'. Examples for valid values: 2024.1, 2025.1")
+                throw InvalidArtifactException("Invalid major MPS version '$mpsVersion'. Example for a valid value: 2025.1")
             }
             manifest
         }

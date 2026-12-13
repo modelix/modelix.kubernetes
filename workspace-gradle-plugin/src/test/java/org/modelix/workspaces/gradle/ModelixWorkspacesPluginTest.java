@@ -90,7 +90,7 @@ class ModelixWorkspacesPluginTest {
             "modelixWorkspace {",
             "    serverUrl = '" + serverUrl() + "'",
             "    workspaceId = 'ws1'",
-            "    mpsVersion = '2024.1'",
+            "    mpsVersion = '2025.1'",
             "    mpsProject('my-project', file('mps'))",
             "    languages { from('deps') }",
             "    plugins { from('plugins') }",
@@ -171,7 +171,7 @@ class ModelixWorkspacesPluginTest {
         )), new TreeSet<>(entries.keySet()));
 
         String manifest = entries.get("modelix-artifact.json");
-        assertEquals("2024.1", Json.readStringProperty(manifest, "mpsVersion"));
+        assertEquals("2025.1", Json.readStringProperty(manifest, "mpsVersion"));
         assertEquals("0123456789abcdef", Json.readStringProperty(manifest, "gitCommit"));
         assertEquals("main", Json.readStringProperty(manifest, "gitBranch"));
         assertEquals("1.2.3", Json.readStringProperty(manifest, "label"));
@@ -226,9 +226,9 @@ class ModelixWorkspacesPluginTest {
 
     @Test
     void rejectsInvalidMpsVersion() throws IOException {
-        writeProject("    mpsVersion = '2024.1.4'");
+        writeProject("    mpsVersion = '2025.1.4'");
         BuildResult result = runner(ciEnv(), "packageModelixWorkspaceArtifact").buildAndFail();
-        assertTrue(result.getOutput().contains("Invalid MPS version '2024.1.4'"), result.getOutput());
+        assertTrue(result.getOutput().contains("Invalid MPS version '2025.1.4'"), result.getOutput());
     }
 
     @Test

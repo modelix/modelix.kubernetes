@@ -1,6 +1,6 @@
 # Example: publishing an MPS project to a Modelix workspace
 
-A small MPS 2024.1 project (from [git-import-test-repo](https://github.com/slisson/git-import-test-repo))
+A small MPS 2025.1 project (from [git-import-test-repo](https://github.com/slisson/git-import-test-repo))
 built the way a CI pipeline would build it:
 
 1. `org.modelix.mps.build-tools` downloads MPS, then generates and compiles the modules in place
@@ -11,7 +11,7 @@ The workspaces plugin is taken from the sources of this repository (`includeBuil
 
 ## Running it against a local cluster
 
-1. Open the dashboard (http://localhost/modelix/dashboard/), create a workspace with MPS 2024.1 and select the
+1. Open the dashboard (http://localhost/modelix/dashboard/), create a workspace with MPS 2025.1 and select the
    build mode "External (CI pipeline)". The workspace ID is shown in the URL.
 2. Create an upload token in the artifacts section of the workspace ("Upload Token"), or with the REST API:
 
