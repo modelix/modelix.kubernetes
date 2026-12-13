@@ -40,7 +40,7 @@ proxy:
 
 versions:
   modelix:
-    vncBaseImage: "0.9.4"
+    vncBaseImage: "1.0.0"
 
 modelStorageSize: 3000Mi
 

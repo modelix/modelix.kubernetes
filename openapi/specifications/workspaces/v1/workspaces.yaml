@@ -555,7 +555,7 @@ components:
           description: Currently always 1.
         mpsVersion:
           type: string
-          description: Major MPS version (e.g. 2024.1) the artifact was built with. Overrides the MPS version of the workspace.
+          description: Major MPS version (e.g. 2025.1) the artifact was built with. Overrides the MPS version of the workspace.
         gitCommit: { type: string }
         gitBranch: { type: string }
         label:

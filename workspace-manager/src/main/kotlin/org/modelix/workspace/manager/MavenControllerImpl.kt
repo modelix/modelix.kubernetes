@@ -26,7 +26,7 @@ class MavenControllerImpl :
             MavenRepository(id = "itemis", "https://artifacts.itemis.cloud/repository/maven-mps/"),
         ),
         artifacts = listOf(
-            MavenArtifact(groupId = "com.jetbrains", "mps", "2024.1.1"),
+            MavenArtifact(groupId = "com.jetbrains", "mps", "2025.1.2"),
         ),
     )
 

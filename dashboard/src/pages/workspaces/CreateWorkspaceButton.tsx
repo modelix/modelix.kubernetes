@@ -45,7 +45,7 @@ export default function CreateWorkspaceButton() {
 
 function CreateWorkspaceDialogContent(props: { closeDialog: () => void }) {
   const [name, setName] = useState("");
-  const [mpsVersion, setMpsVersion] = useState("2024.1");
+  const [mpsVersion, setMpsVersion] = useState("2025.1");
   const [buildMode, setBuildMode] = useState<WorkspaceBuildMode>("IN_CLUSTER");
   const [repositoryId, setRepositoryId] = useState<string | undefined>();
   const [createWorkspaceMutation, createWorkspaceMutationResult] =

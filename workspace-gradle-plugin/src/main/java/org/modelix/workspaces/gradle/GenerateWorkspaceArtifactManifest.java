@@ -48,7 +48,7 @@ public abstract class GenerateWorkspaceArtifactManifest extends DefaultTask {
         String mpsVersion = getMpsVersion().getOrNull();
         if (mpsVersion != null && !MPS_VERSION_PATTERN.matcher(mpsVersion).matches()) {
             throw new IllegalArgumentException(
-                "Invalid MPS version '" + mpsVersion + "'. Specify the major version, e.g. 2024.1 or 2025.1");
+                "Invalid MPS version '" + mpsVersion + "'. Specify the major version, e.g. 2025.1 or 2025.1");
         }
 
         Map<String, Object> manifest = new LinkedHashMap<>();

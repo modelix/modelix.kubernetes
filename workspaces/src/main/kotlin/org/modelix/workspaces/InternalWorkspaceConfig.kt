@@ -19,7 +19,7 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.modelix.model.persistent.HashUtil
 
-const val DEFAULT_MPS_VERSION = "2024.1"
+const val DEFAULT_MPS_VERSION = "2025.1"
 
 @Serializable
 data class InternalWorkspaceConfig(

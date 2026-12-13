@@ -46,7 +46,7 @@ plugins {
 modelixWorkspace {
     serverUrl = "https://modelix.example.com/"
     workspaceId = "6f1d2c3e-..." // shown in the URL of the workspace in the dashboard
-    mpsVersion = "2024.1"        // major MPS version the project was built with
+    mpsVersion = "2025.1"        // major MPS version the project was built with
 
     // Whatever task generates and compiles your MPS project. Runs before the artifact is packaged.
     dependsOn("build")
@@ -127,7 +127,7 @@ A ZIP file with the following layout. It can also be created without this plugin
 `POST /modelix/workspaces/workspaces/<id>/artifacts/upload` (`Content-Type: application/zip`).
 
 ```
-modelix-artifact.json      optional, {"formatVersion": 1, "mpsVersion": "2024.1", "gitCommit": "...", "gitBranch": "...", "label": "..."}
+modelix-artifact.json      optional, {"formatVersion": 1, "mpsVersion": "2025.1", "gitCommit": "...", "gitBranch": "...", "label": "..."}
 mps-projects/<name>/...    MPS projects. Copied to /mps-projects/<name> and opened on startup. At least one is required.
 mps-languages/...          Copied to /mps-languages, which is registered as a global library
 mps-plugins/...            Plugins installed into /mps/plugins before MPS starts

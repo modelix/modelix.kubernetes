@@ -37,7 +37,7 @@ class WorkspaceArtifactStoreTest {
         return bytes.toByteArray()
     }
 
-    private fun validZip(commit: String = "abc123", mpsVersion: String = "2024.1") = zip(
+    private fun validZip(commit: String = "abc123", mpsVersion: String = "2025.1") = zip(
         "modelix-artifact.json" to """{"formatVersion": 1, "mpsVersion": "$mpsVersion", "gitCommit": "$commit", "gitBranch": "main", "label": "build 7", "unknownProperty": 1}""",
         "mps-projects/my-project/.mps/modules.xml" to "<project/>",
         "mps-languages/lang.jar" to "jar",
@@ -53,7 +53,7 @@ class WorkspaceArtifactStoreTest {
         val artifact = store.store(content)
 
         assertEquals(workspaceId, artifact.workspaceId)
-        assertEquals("2024.1", artifact.mpsVersion)
+        assertEquals("2025.1", artifact.mpsVersion)
         assertEquals("abc123", artifact.gitCommit)
         assertEquals("main", artifact.gitBranch)
         assertEquals("build 7", artifact.label)
@@ -143,7 +143,7 @@ class WorkspaceArtifactStoreTest {
     fun `rejects invalid mps version`() {
         val store = WorkspaceArtifactStore(rootDir)
         assertFailsWith<InvalidArtifactException> {
-            store.store(validZip(mpsVersion = "2024.1.4"))
+            store.store(validZip(mpsVersion = "2025.1.4"))
         }
     }
 

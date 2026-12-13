@@ -16,7 +16,7 @@ repositories {
     maven { url = uri("https://artifacts.itemis.cloud/repository/maven-mps/") }
 }
 
-val mpsReleaseVersion = "2024.1.1"
+val mpsReleaseVersion = "2025.1.2"
 
 // Generates and compiles the modules of the MPS project in place (source_gen and classes_gen folders),
 // like the build that runs inside the cluster for workspaces with the build mode INTERNAL.
